@@ -1,7 +1,7 @@
 ---
 change_id: webhook-treningow
 title: Punkt /webhook przyjmuje i potwierdza trening z zegarka
-status: new
+status: preparing
 created: 2026-12-12
 updated: 2026-12-12
 archived_at: null
