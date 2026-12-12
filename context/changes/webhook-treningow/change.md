@@ -1,7 +1,7 @@
 ---
 change_id: webhook-treningow
 title: Punkt /webhook przyjmuje i potwierdza trening z zegarka
-status: preparing
+status: planned
 created: 2026-12-12
 updated: 2026-12-12
 archived_at: null
@@ -93,3 +93,6 @@ archived_at: null
 
 - rodzaj: zakres · krok: intent · pytanie: wiersz 4 — jakie pola ma trening z zegarka (technika) · rekomendacja: punkt przyjmuje dowolne ciało i go nie sprawdza · wybór: rekomendacja · rozstrzygnął: agent · granica: sam
 - rodzaj: inne · krok: dostępy · pytanie: Opis: do `## Wdrożenie` dopisuję `flaga części: /flaga-webhook-treningow`; punkt `/webhook` jest ukryty do sprawdzenia na produkcji, bez nowych kont, sekretów i płatnych usług. Rekomendacja: dopisać tę jedną linię i ruszyć z S-02. Pytanie: czy dopisać flagę części i zrobić S-02? Odpowiedź człowieka: „Tak, zgadzam się na dopisanie linii flaga części do Wdrożenia” · rekomendacja: dopisać linię i zrobić S-02 · wybór: rekomendacja · rozstrzygnął: człowiek · granica: 14 pytaj mnie
+- rodzaj: inne · krok: plan · pytanie: atrybuty i wartość ciasteczka flagi (Open Question 1 z research.md) (technika) · rekomendacja: `flaga-webhook=1; Path=/; HttpOnly; Secure; SameSite=Lax`, sesyjne · wybór: rekomendacja · rozstrzygnął: agent · granica: sam
+- rodzaj: inne · krok: plan · pytanie: forma opisu `GET /webhook` i potwierdzenia `POST /webhook` (Open Question 2 z research.md) (widoczne) · rekomendacja: opis jako tekst z jednym zdaniem, potwierdzenie jako JSON `{"status":"przyjęto"}` · wybór: rekomendacja · rozstrzygnął: agent · granica: sam
+- rodzaj: inne · krok: plan · pytanie: skąd robot sprawdzający bierze flagę na produkcji (Open Question 3 z research.md) (technika) · rekomendacja: starter bierze ciasteczko albo parę nagłówka od autopilota, a bez nich sam otwiera link flagi · wybór: rekomendacja · rozstrzygnął: agent · granica: sam
