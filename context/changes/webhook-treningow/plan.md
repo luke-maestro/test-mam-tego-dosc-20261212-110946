@@ -169,6 +169,6 @@ Jeden starter z czterema sprawdzeniami (z `PORT`/bez `PORT`), linie w `CLAUDE.md
 
 #### Automated
 
-- [x] 2.1 Każdy starter z `PORT` zapisuje wynik `przeszło`
-- [x] 2.2 Wszystkie testy przechodzą: `node --test`
-- [x] 2.3 Zmiana dotyka tylko plików z planu: `validate_change.py webhook-treningow --rules 6`
+- [x] 2.1 Każdy starter z `PORT` zapisuje wynik `przeszło` — 1a87167
+- [x] 2.2 Wszystkie testy przechodzą: `node --test` — 1a87167
+- [x] 2.3 Zmiana dotyka tylko plików z planu: `validate_change.py webhook-treningow --rules 6` — 1a87167
