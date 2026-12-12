@@ -1,7 +1,7 @@
 ---
 change_id: webhook-treningow
 title: Punkt /webhook przyjmuje i potwierdza trening z zegarka
-status: planned
+status: plan_reviewed
 created: 2026-12-12
 updated: 2026-12-12
 archived_at: null
@@ -96,3 +96,12 @@ archived_at: null
 - rodzaj: inne · krok: plan · pytanie: atrybuty i wartość ciasteczka flagi (Open Question 1 z research.md) (technika) · rekomendacja: `flaga-webhook=1; Path=/; HttpOnly; Secure; SameSite=Lax`, sesyjne · wybór: rekomendacja · rozstrzygnął: agent · granica: sam
 - rodzaj: inne · krok: plan · pytanie: forma opisu `GET /webhook` i potwierdzenia `POST /webhook` (Open Question 2 z research.md) (widoczne) · rekomendacja: opis jako tekst z jednym zdaniem, potwierdzenie jako JSON `{"status":"przyjęto"}` · wybór: rekomendacja · rozstrzygnął: agent · granica: sam
 - rodzaj: inne · krok: plan · pytanie: skąd robot sprawdzający bierze flagę na produkcji (Open Question 3 z research.md) (technika) · rekomendacja: starter bierze ciasteczko albo parę nagłówka od autopilota, a bez nich sam otwiera link flagi · wybór: rekomendacja · rozstrzygnął: agent · granica: sam
+
+## Decyzje triage
+
+### context/changes/webhook-treningow/reviews/plan-review.md
+
+- F1 — Ścieżka walidatora w kryterium 2.3 nie istnieje (CRITICAL, Phase 2 — Success Criteria): AUTO-FIX (normalne używanie): Kryterium 2.3 (C7) wskazuje nieistniejącą ścieżkę walidatora, więc nie da się go uruchomić. Poprawka zmienia tylko ścieżkę w planie na istniejący walidator w folderze Factory, a kryteria w `change.md` zostają bez zmian (opcja w intencji, bez bramki 1). · commit 6cfec37
+- F2 — Gałąź 405 z `Allow` nie jest potrzebna do żadnego kryterium (WARNING, Phase 1 — `src/webhook.js`): AUTO-FIX (da się mniej): Gałąź 405 z `Allow` nie jest potrzebna do żadnego kryterium C1–C5. Zwracanie `null` dla metod innych niż GET i POST daje istniejące 404, więc kryteria dalej przechodzą, a ochrona z „Chroni przed” się nie zmienia. · commit 6cfec37
+- F3 — Wspólny moduł i cztery pliki starterów, gdzie wystarczy jeden plik (WARNING, Phase 2 — startery): AUTO-FIX (da się mniej): Jeden plik `narzedzia/na_zywo_webhook.js` z czterema sprawdzeniami wybieranymi argumentem wystarcza na C6, które wymaga tylko, żeby polecenie każdej z czterech linii wskazywało istniejący plik. Usunięcie wspólnego modułu i czterech osobnych starterów nie osłabia żadnego kryterium ani zabezpieczenia. · commit 6cfec37
+- F4 — Ciasteczko flagi trzeba dopasować jako dokładną parę, nie jako podciąg (OBSERVATION, Phase 1 — `src/webhook.js`): AUTO-SKIP (przypadek szczególny): Plan już ustala, że flaga działa tylko przy ciasteczku z wartością dokładnie `1`. Podrobienie ciasteczka (np. `flaga-webhook=10` albo `xflaga-webhook=1`) jest w „Nie chroni przed”, a przypadkowe otwarcie przez kogoś, kto zna tylko adres, tego nie wywoła.
