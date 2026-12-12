@@ -163,12 +163,12 @@ Jeden starter z czterema sprawdzeniami (z `PORT`/bez `PORT`), linie w `CLAUDE.md
 
 #### Automated
 
-- [x] 1.1 Pięć przypadków fazy przechodzi (w wyniku widać wszystkie pięć nazw z prefiksami `flaga:` i `webhook:`): `node --test --test-name-pattern='^(flaga|webhook): '`
+- [x] 1.1 Pięć przypadków fazy przechodzi (w wyniku widać wszystkie pięć nazw z prefiksami `flaga:` i `webhook:`): `node --test --test-name-pattern='^(flaga|webhook): '` — e783734
 
 ### Phase 2: Sprawdzenie na żywo i zamknięcie
 
 #### Automated
 
-- [ ] 2.1 Każdy starter z `PORT` zapisuje wynik `przeszło`
-- [ ] 2.2 Wszystkie testy przechodzą: `node --test`
-- [ ] 2.3 Zmiana dotyka tylko plików z planu: `validate_change.py webhook-treningow --rules 6`
+- [x] 2.1 Każdy starter z `PORT` zapisuje wynik `przeszło`
+- [x] 2.2 Wszystkie testy przechodzą: `node --test`
+- [x] 2.3 Zmiana dotyka tylko plików z planu: `validate_change.py webhook-treningow --rules 6`

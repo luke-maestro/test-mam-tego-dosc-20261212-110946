@@ -30,6 +30,10 @@ Strona nie ma usług lokalnych. Startery sprawdzenia na żywo z `PORT` uruchamia
 ## Sprawdzenie na żywo
 
 - strona: `node narzedzia/na_zywo.js`
+- flaga-link: `node narzedzia/na_zywo_webhook.js flaga-link`
+- webhook-opis: `node narzedzia/na_zywo_webhook.js webhook-opis`
+- webhook-trening: `node narzedzia/na_zywo_webhook.js webhook-trening`
+- webhook-ukryty: `node narzedzia/na_zywo_webhook.js webhook-ukryty`
 
 ## Wdrożenie
 
