@@ -1,5 +1,6 @@
 // Dziennik treningów: strona z listą treningów Ani i punkt zdrowia. Worker na Cloudflare Workers.
 import { html } from "./odpowiedz.js";
+import { ustawFlage, obsluzWebhook } from "./webhook.js";
 
 export const TRENINGI = [
   { data: "2026-12-08", rodzaj: "bieg", minuty: 32 },
@@ -13,8 +14,15 @@ export function strona(treningi) {
 }
 
 export default {
-  async fetch(request) {
+  async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/flaga-webhook-treningow" && request.method === "GET") {
+      return ustawFlage();
+    }
+    if (url.pathname === "/webhook") {
+      const odpowiedz = obsluzWebhook(request, env);
+      if (odpowiedz) return odpowiedz;
+    }
     if (url.pathname === "/zdrowie") {
       return new Response("ok", { headers: { "content-type": "text/plain; charset=utf-8" } });
     }

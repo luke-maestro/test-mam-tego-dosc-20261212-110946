@@ -163,7 +163,7 @@ Jeden starter z czterema sprawdzeniami (z `PORT`/bez `PORT`), linie w `CLAUDE.md
 
 #### Automated
 
-- [ ] 1.1 Pięć przypadków fazy przechodzi (w wyniku widać wszystkie pięć nazw z prefiksami `flaga:` i `webhook:`): `node --test --test-name-pattern='^(flaga|webhook): '`
+- [x] 1.1 Pięć przypadków fazy przechodzi (w wyniku widać wszystkie pięć nazw z prefiksami `flaga:` i `webhook:`): `node --test --test-name-pattern='^(flaga|webhook): '`
 
 ### Phase 2: Sprawdzenie na żywo i zamknięcie
 
