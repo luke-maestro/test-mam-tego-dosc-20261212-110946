@@ -1,7 +1,7 @@
 ---
 change_id: webhook-treningow
 title: Punkt /webhook przyjmuje i potwierdza trening z zegarka
-status: implemented
+status: impl_reviewed
 created: 2026-12-12
 updated: 2026-12-12
 archived_at: null
@@ -98,6 +98,10 @@ archived_at: null
 - rodzaj: inne · krok: plan · pytanie: skąd robot sprawdzający bierze flagę na produkcji (Open Question 3 z research.md) (technika) · rekomendacja: starter bierze ciasteczko albo parę nagłówka od autopilota, a bez nich sam otwiera link flagi · wybór: rekomendacja · rozstrzygnął: agent · granica: sam
 
 ## Decyzje triage
+
+### context/changes/webhook-treningow/reviews/impl-review.md
+
+- F1 — `webhook-ukryty` przechodzi przy każdym 404 (OBSERVATION, narzedzia/na_zywo_webhook.js): AUTO-SKIP (przypadek szczególny): `webhook-ukryty` przechodzi przy każdym 404 tylko w wymyślonym przypadku wersji bez trasy `/webhook`, a istnienie punktu i tak dowodzą `webhook-opis` i `webhook-trening`, więc nie dotyczy to normalnego używania ani ataku z „Chroni przed”.
 
 ### context/changes/webhook-treningow/reviews/plan-review.md
 
